@@ -12,7 +12,7 @@
     function list(selector, values) { document.querySelectorAll(selector).forEach(function (el, i) { if (values[i] != null) el.textContent = values[i]; }); }
 
     var meta = {
-        acasa: ['Security Company and Security Systems | Vigilent Security Group', 'Integrated guarding, monitoring, intervention and technical security services for companies, institutions and properties.'],
+        acasa: ['Security Company and Security Systems | Vigilent Security', 'Integrated guarding, monitoring, intervention and technical security services for companies, institutions and properties.'],
         'despre-noi': ['About us | Vigilent Security', 'About Vigilent Security.'],
         contact: ['Contact and quote request | Vigilent Security', 'Contact Vigilent Security and request an assessment for your property.'],
         monitorizare: ['Monitoring and intervention | Vigilent Security', 'Live alarm and video monitoring, retained footage for later review, and coordinated response under agreed procedures.'],
@@ -138,6 +138,6 @@
         text('.solution-builder h2','What do you want to protect?'); text('.services-overview h2','Our services.');
         text('.services-overview-heading .eyebrow','INTEGRATED PROTECTION'); text('.services-overview-heading>p','Technology, monitoring and trained people working together to protect every property.');
         html('#technical-services-title','Technical<br><em>security.</em>'); html('#guard-services-title','Guarding &amp;<br><em>protection.</em>');
-        list('.service-group-media>div>span',['COMPANY 01','COMPANY 02']); list('.service-group-media p',['Systems that detect, verify and trigger the appropriate response.','Trained people ready to prevent, observe and act.']);
+        list('.service-group-media>div>span',['VIGILENT SECURITY TEHNIC SRL','VIGILENT SECURITY SRL']); list('.service-group-media p',['Systems that detect, verify and trigger the appropriate response.','Trained people ready to prevent, observe and act.']);
     }
 })();

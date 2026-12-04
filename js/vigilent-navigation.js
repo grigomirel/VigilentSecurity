@@ -101,12 +101,13 @@
                     ['images/Vigilent/projects/cctv-night-capture.jpg', 'Exemplu de verificare video pe timp de noapte']
                 ],
                 'sisteme-de-alarma.html': [
-                    ['images/Vigilent/projects/technical-team.jpg', 'Echipa tehnic&#259; Vigilent Security'],
+                    ['images/Vigilent/projects/intervention-uniform.jpg', isEnglish ? 'Vigilent Security Tehnic intervention uniform' : 'Uniforma de interven&#539;ie Vigilent Security Tehnic'],
                     ['images/Vigilent/projects/cctv-installation-wide.jpg', 'Echipamente instalate la obiectiv']
                 ],
                 'bariere.html': [
-                    ['images/Vigilent/projects/barrier-installation-entry.jpg', 'Barier&#259; auto instalat&#259; la intrarea &#238;n obiectiv'],
-                    ['images/Vigilent/projects/barrier-installation-front.jpg', 'Sistem de acces auto finalizat']
+                    ['images/Vigilent/projects/barrier-test-arrival.jpg', isEnglish ? 'Entering with the barrier raised.' : 'Intrare cu bariera ridicată.'],
+                    ['images/Vigilent/projects/barrier-test-closed.jpg', isEnglish ? 'The lowered barrier blocks the exit.' : 'Bariera coborâtă blochează ieșirea.'],
+                    ['images/Vigilent/projects/barrier-test-exit.jpg', isEnglish ? 'Leaving with the barrier raised.' : 'Ieșire cu bariera ridicată.']
                 ],
                 'grupuri-de-interventie.html': [
                     ['images/Vigilent/projects/intervention-team.jpg', 'Echipa &#537;i flota de interven&#539;ie Vigilent'],
@@ -219,7 +220,7 @@
 
     var siteFooter = document.querySelector('.vs-footer');
     if (siteFooter) {
-        siteFooter.innerHTML = isEnglish ? '<div class="vs-footer-compact"><div class="vs-footer-identities"><a href="acasa-en.html" aria-label="Vigilent Technical Security services"><img src="images/Vigilent/vigilent-security-tehnic-logo.png" alt="Vigilent Security Tehnic"></a><span aria-hidden="true"></span><a href="acasa-en.html" aria-label="Vigilent guarding services"><img src="images/Vigilent/vigilent-security-logo.png" alt="Vigilent Security"></a></div><address class="vs-footer-contact-details"><strong>Two specialised companies. Integrated security.</strong><span>76 Adrian Street, Drobeta-Turnu Severin, 220126</span><span><a href="tel:+40252317317">0252 317 317</a><a href="mailto:vigilentsekurity@yahoo.com">vigilentsekurity@yahoo.com</a></span></address><nav class="vs-footer-essential" aria-label="Useful links"><a href="https://www.facebook.com/InterventieVigilent" target="_blank" rel="noopener">Facebook ↗</a><a href="contact-en.html">Contact</a><a href="#" class="vs-back-top">Back to top ↑</a></nav></div><div class="vs-footer-legal"><span>&copy; 2026 Vigilent Security Group. All rights reserved.</span><a href="despre-noi-en.html">About us</a><a href="#privacy" class="vs-privacy-open">Privacy</a></div>' : '<div class="vs-footer-compact"><div class="vs-footer-identities"><a href="' + romanianHome + '" aria-label="Servicii Vigilent Security Tehnic"><img src="images/Vigilent/vigilent-security-tehnic-logo.png" alt="Vigilent Security Tehnic"></a><span aria-hidden="true"></span><a href="' + romanianHome + '" aria-label="Servicii Vigilent Security Pază"><img src="images/Vigilent/vigilent-security-logo.png" alt="Vigilent Security Pază"></a></div><address class="vs-footer-contact-details"><strong>Două companii specializate. Securitate integrată.</strong><span>Strada Adrian 76, Drobeta-Turnu Severin, 220126</span><span><a href="tel:+40252317317">0252 317 317</a><a href="mailto:vigilentsekurity@yahoo.com">vigilentsekurity@yahoo.com</a></span></address><nav class="vs-footer-essential" aria-label="Linkuri utile"><a href="https://www.facebook.com/InterventieVigilent" target="_blank" rel="noopener">Facebook ↗</a><a href="contact.html">Contact</a><a href="#" class="vs-back-top">Înapoi sus ↑</a></nav></div><div class="vs-footer-legal"><span>&copy; 2026 Vigilent Security Group. Toate drepturile rezervate.</span><a href="despre-noi.html">Despre noi</a><a href="#privacy" class="vs-privacy-open">Confiden&#539;ialitate</a></div>';
+        siteFooter.innerHTML = isEnglish ? '<div class="vs-footer-compact"><div class="vs-footer-identities"><a href="acasa-en.html" aria-label="Vigilent Technical Security services"><img src="images/Vigilent/vigilent-security-tehnic-logo.png" alt="Vigilent Security Tehnic"></a><span aria-hidden="true"></span><a href="acasa-en.html" aria-label="Vigilent guarding services"><img src="images/Vigilent/vigilent-security-logo.png" alt="Vigilent Security"></a></div><address class="vs-footer-contact-details"><strong>Two specialised companies. Integrated security.</strong><span>76 Adrian Street, Drobeta-Turnu Severin, 220126</span><span><a href="tel:+40252317317">0252 317 317</a><a href="mailto:vigilentsekurity@yahoo.com">vigilentsekurity@yahoo.com</a></span></address><nav class="vs-footer-essential" aria-label="Useful links"><a href="https://www.facebook.com/InterventieVigilent" target="_blank" rel="noopener">Facebook ↗</a><a href="contact-en.html">Contact</a><a href="#" class="vs-back-top">Back to top ↑</a></nav></div><div class="vs-footer-legal"><span>&copy; 2026 Vigilent Security. All rights reserved.</span><a href="despre-noi-en.html">About us</a><a href="#privacy" class="vs-privacy-open">Privacy</a></div>' : '<div class="vs-footer-compact"><div class="vs-footer-identities"><a href="' + romanianHome + '" aria-label="Servicii Vigilent Security Tehnic"><img src="images/Vigilent/vigilent-security-tehnic-logo.png" alt="Vigilent Security Tehnic"></a><span aria-hidden="true"></span><a href="' + romanianHome + '" aria-label="Servicii Vigilent Security Pază"><img src="images/Vigilent/vigilent-security-logo.png" alt="Vigilent Security Pază"></a></div><address class="vs-footer-contact-details"><strong>Două companii specializate. Securitate integrată.</strong><span>Strada Adrian 76, Drobeta-Turnu Severin, 220126</span><span><a href="tel:+40252317317">0252 317 317</a><a href="mailto:vigilentsekurity@yahoo.com">vigilentsekurity@yahoo.com</a></span></address><nav class="vs-footer-essential" aria-label="Linkuri utile"><a href="https://www.facebook.com/InterventieVigilent" target="_blank" rel="noopener">Facebook ↗</a><a href="contact.html">Contact</a><a href="#" class="vs-back-top">Înapoi sus ↑</a></nav></div><div class="vs-footer-legal"><span>&copy; 2026 Vigilent Security. Toate drepturile rezervate.</span><a href="despre-noi.html">Despre noi</a><a href="#privacy" class="vs-privacy-open">Confiden&#539;ialitate</a></div>';
         var backTop = siteFooter.querySelector('.vs-back-top');
         backTop.addEventListener('click', function (event) {
             event.preventDefault();
@@ -283,7 +284,7 @@
     if (actions) {
         var actionsHome = document.createComment('navigation actions');
         actions.parentNode.insertBefore(actionsHome, actions);
-        var mobileNavigation = window.matchMedia('(max-width: 760px)');
+        var mobileNavigation = window.matchMedia('(max-width: 1100px)');
         function placeNavigationActions() {
             if (mobileNavigation.matches) {
                 if (actions.parentNode !== menu) menu.insertBefore(actions, menu.firstChild);
@@ -340,11 +341,11 @@
         });
 
         dropdown.addEventListener('mouseenter', function () {
-            if (window.innerWidth > 760) setDropdown(true);
+            if (window.innerWidth > 1100) setDropdown(true);
         });
 
         dropdown.addEventListener('mouseleave', function () {
-            if (window.innerWidth > 760) setDropdown(false);
+            if (window.innerWidth > 1100) setDropdown(false);
         });
 
         document.addEventListener('click', function (event) {
