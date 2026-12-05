@@ -144,8 +144,8 @@
         }
     }
 
-    var fieldImages = Array.prototype.slice.call(document.querySelectorAll('.work-evidence img, .certification-document img'));
-    if (fieldImages.length) {
+    var viewerItems = document.querySelectorAll('.work-evidence img, .certification-document img, a[data-lightbox]');
+    if (viewerItems.length) {
         var lightbox = document.createElement('div');
         lightbox.className = 'vs-lightbox';
         lightbox.setAttribute('role', 'dialog');
@@ -160,17 +160,18 @@
         var previousFocus = null;
 
         function showFieldImage(index) {
-            activeImage = (index + fieldImages.length) % fieldImages.length;
-            enlargedImage.src = fieldImages[activeImage].src;
-            enlargedImage.alt = fieldImages[activeImage].alt;
-            var card = fieldImages[activeImage].closest('.certification-document');
+            activeImage = (index + viewerItems.length) % viewerItems.length;
+            var item = viewerItems[activeImage];
+            enlargedImage.src = item.href || item.src;
+            enlargedImage.alt = item.alt || item.textContent.trim();
+            var card = item.closest('.certification-document');
             var cardTitle = card && card.querySelector('h3');
-            var figure = fieldImages[activeImage].closest('figure');
+            var figure = item.closest('figure');
             var figureCaption = figure && figure.querySelector('figcaption');
-            enlargedCaption.textContent = cardTitle ? cardTitle.textContent : (figureCaption ? figureCaption.textContent : fieldImages[activeImage].alt);
+            enlargedCaption.textContent = cardTitle ? cardTitle.textContent : (figureCaption ? figureCaption.textContent : enlargedImage.alt);
         }
-        function openFieldImage(index) {
-            previousFocus = document.activeElement;
+        function openFieldImage(index, trigger) {
+            previousFocus = trigger;
             showFieldImage(index);
             lightbox.classList.add('open');
             lightbox.setAttribute('aria-hidden', 'false');
@@ -179,25 +180,35 @@
         }
         function closeFieldImage() {
             lightbox.classList.remove('open');
-            lightbox.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('vs-lightbox-open');
-            if (previousFocus) previousFocus.focus();
+            if (previousFocus) previousFocus.focus({ preventScroll: true });
+            lightbox.setAttribute('aria-hidden', 'true');
         }
-        fieldImages.forEach(function (image, index) {
-            var trigger = image.closest('figure') || image.closest('a');
+        viewerItems.forEach(function (item, index) {
+            var trigger = item.closest('figure') || item.closest('a');
             if (!trigger) return;
             if (trigger.tagName !== 'A') trigger.tabIndex = 0;
             trigger.setAttribute('role', 'button');
-            trigger.setAttribute('aria-label', (isEnglish ? 'Enlarge: ' : 'Mărește: ') + image.alt);
-            trigger.addEventListener('click', function (event) { event.preventDefault(); openFieldImage(index); });
+            trigger.setAttribute('aria-haspopup', 'dialog');
+            if (item.alt) trigger.setAttribute('aria-label', (isEnglish ? 'Enlarge: ' : 'Mărește: ') + item.alt);
+            trigger.addEventListener('click', function (event) {
+                if (trigger.href && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+                event.preventDefault();
+                openFieldImage(index, trigger);
+            });
             trigger.addEventListener('keydown', function (event) {
-                if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openFieldImage(index); }
+                if (event.key === ' ' || (event.key === 'Enter' && trigger.tagName !== 'A')) {
+                    event.preventDefault();
+                    openFieldImage(index, trigger);
+                }
             });
         });
         lightbox.querySelector('.vs-lightbox-close').addEventListener('click', closeFieldImage);
         lightbox.querySelector('.vs-lightbox-prev').addEventListener('click', function () { showFieldImage(activeImage - 1); });
         lightbox.querySelector('.vs-lightbox-next').addEventListener('click', function () { showFieldImage(activeImage + 1); });
-        lightbox.addEventListener('click', function (event) { if (event.target === lightbox) closeFieldImage(); });
+        lightbox.addEventListener('click', function (event) {
+            if (event.target === lightbox || event.target.tagName === 'FIGURE') closeFieldImage();
+        });
         document.addEventListener('keydown', function (event) {
             if (!lightbox.classList.contains('open')) return;
             if (event.key === 'Escape') closeFieldImage();
