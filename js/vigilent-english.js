@@ -34,8 +34,8 @@
     document.querySelectorAll('.vs-dropdown-toggle').forEach(function (button, i) {
         button.innerHTML = (i === 0 ? 'Vigilent Technical Security' : 'Vigilent Guarding') + ' <span class="vs-chevron" aria-hidden="true"></span>';
     });
-    var navStrong = ['Monitoring', 'Alarm systems', 'Access control', 'Fire detection and alarm', 'Vehicle barriers', 'Mobile intervention teams', 'Valuables transport', 'Security guards', 'Property guarding', 'Event security', 'Security plan', 'Bodyguard services'];
-    var navSmall = ['Permanent monitoring 24/7', 'Fast detection and warning', 'Secure, managed access', 'Detection, signalling and warning systems', 'Vehicle and perimeter control', 'Mobile teams ready to respond', 'Secure transport for valuables', 'Trained and licensed personnel', 'Companies, institutions and properties', 'Organised control and protection', 'Solutions adapted to each property', 'Discreet close protection'];
+    var navStrong = ['Monitoring', 'Alarm systems', 'Access control', 'Fire detection and alarm', 'Vehicle barriers', 'Mobile intervention teams', 'Valuables transport', 'Security guards', 'Property guarding', 'Event security', 'Bodyguard services'];
+    var navSmall = ['Permanent monitoring 24/7', 'Fast detection and warning', 'Secure, managed access', 'Detection, signalling and warning systems', 'Vehicle and perimeter control', 'Mobile teams ready to respond', 'Secure transport for valuables', 'Trained and licensed personnel', 'Companies, institutions and properties', 'Organised control and protection', 'Discreet close protection'];
     list('.vs-panel-link strong', navStrong); list('.vs-panel-link small', navSmall);
     text('.vs-contact', 'Contact  ↗');
 
