@@ -4,8 +4,12 @@
     var trustBanner = document.querySelector('.trusted-environments');
     var trustBackdrop = document.querySelector('.trusted-backdrop');
     var trustClose = document.querySelector('.trusted-close');
+    var trustHero = document.querySelector('.trust-hero');
     var sessionKey = 'vigilentTrustBannerDismissed';
+    var startupTimer = null;
     var revealTimer = null;
+    var previousFocus = null;
+    var inertBackground = [];
 
     // The announcement is a viewport takeover, so keep it outside the hero's
     // clipping and stacking context. This also covers content below the hero
@@ -25,50 +29,65 @@
         }
     }
 
+    function heroIsVisible() {
+        var rect = trustHero.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.bottom > 0;
+    }
+
     function dismissTrustBanner() {
-        if (!trustBanner || !trustBackdrop) return;
-        if (!trustBanner.classList.contains('is-visible') && !trustBackdrop.classList.contains('is-visible')) return;
-        if (revealTimer) {
-            clearTimeout(revealTimer);
-            revealTimer = null;
-        }
+        if (!trustBackdrop.classList.contains('is-visible')) return;
+        clearTimeout(revealTimer);
+        revealTimer = null;
         trustBanner.classList.remove('is-visible');
+        trustBanner.inert = true;
         trustBackdrop.classList.remove('is-visible');
-        var hero = document.querySelector('.trust-hero');
-        if (hero) {
-            hero.classList.remove('is-takeover-active');
+        trustHero.classList.remove('is-takeover-active');
+        inertBackground.forEach(function (element) { element.inert = false; });
+        inertBackground = [];
+
+        var brand = document.querySelector('.vs-brand');
+        var returnTarget = previousFocus && previousFocus !== document.body && previousFocus.isConnected ? previousFocus : brand;
+        previousFocus = null;
+        if (returnTarget) {
+            trustClose.blur();
+            returnTarget.focus({ preventScroll: true });
+            if (document.activeElement !== returnTarget && brand) brand.focus({ preventScroll: true });
         }
         setSessionDismissed();
     }
 
-    function showTrustBanner() {
-        if (!trustBanner || !trustBackdrop) return;
-
-        var hero = document.querySelector('.trust-hero');
-        if (!hero) return;
-
-        var rect = hero.getBoundingClientRect();
-        var heroVisible = rect.top < window.innerHeight && rect.bottom > 0;
-        if (!heroVisible) return;
-
-        hero.classList.add('is-takeover-active');
-        trustBackdrop.classList.add('is-visible');
-        revealTimer = setTimeout(function () {
-            var revealHero = document.querySelector('.trust-hero');
-            if (!revealHero) return;
-            var revealRect = revealHero.getBoundingClientRect();
-            if (revealRect.top >= window.innerHeight || revealRect.bottom <= 0) {
-                dismissTrustBanner();
-                return;
-            }
-            trustBanner.classList.add('is-visible');
-            revealTimer = null;
-        }, 425);
+    function revealTrustBanner() {
+        revealTimer = null;
+        if (!heroIsVisible()) {
+            dismissTrustBanner();
+            return;
+        }
+        trustBanner.classList.add('is-visible');
+        trustBanner.inert = false;
+        trustClose.focus({ preventScroll: true });
     }
 
-    if (trustBanner && trustBackdrop) {
+    function showTrustBanner() {
+        startupTimer = null;
+        if (!heroIsVisible()) return;
+        if (document.querySelector('.vs-links.open, .vs-dropdown.open, .vs-language.open, .vs-lightbox.open, .vs-privacy-dialog.open')) {
+            startupTimer = setTimeout(showTrustBanner, 1000);
+            return;
+        }
+
+        previousFocus = document.activeElement;
+        inertBackground = Array.from(document.body.children).filter(function (element) {
+            return element !== trustBanner && element !== trustBackdrop && element.tagName !== 'SCRIPT' && !element.inert;
+        });
+        inertBackground.forEach(function (element) { element.inert = true; });
+        trustHero.classList.add('is-takeover-active');
+        trustBackdrop.classList.add('is-visible');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) revealTrustBanner();
+        else revealTimer = setTimeout(revealTrustBanner, 425);
+    }
+
+    if (trustBanner && trustBackdrop && trustClose && trustHero) {
         var shouldDismiss = false;
-        var startupTimer = null;
 
         try {
             shouldDismiss = sessionStorage.getItem(sessionKey) === 'true';
@@ -76,59 +95,47 @@
             shouldDismiss = false;
         }
 
-        function cancelScheduledReveal() {
-            if (startupTimer) {
-                clearTimeout(startupTimer);
-                startupTimer = null;
-            }
-            if (revealTimer) {
-                clearTimeout(revealTimer);
-                revealTimer = null;
-            }
-        }
-
-        function handleInteractionDismiss() {
-            if (trustBanner && trustBanner.classList.contains('is-visible')) {
-                dismissTrustBanner();
-            }
-        }
-
         if (!shouldDismiss) {
             startupTimer = setTimeout(showTrustBanner, 1000);
         }
 
-        var onScroll = function () {
-            var hero = document.querySelector('.trust-hero');
-            if (!hero) return;
-
-            var rect = hero.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) return;
-
-            if (trustBackdrop && trustBackdrop.classList.contains('is-visible')) {
+        window.addEventListener('scroll', function () {
+            if (heroIsVisible()) return;
+            if (trustBackdrop.classList.contains('is-visible')) {
                 dismissTrustBanner();
-            } else {
-                cancelScheduledReveal();
+            } else if (startupTimer !== null) {
+                clearTimeout(startupTimer);
+                startupTimer = null;
                 setSessionDismissed();
             }
-        };
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-        document.addEventListener('pointerdown', function (event) {
-            if (!trustBackdrop.classList.contains('is-visible')) return;
-            if (trustClose && trustClose.contains(event.target)) return;
-            dismissTrustBanner();
         }, { passive: true });
+
         document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && trustBanner && trustBanner.classList.contains('is-visible')) {
+            if (!trustBackdrop.classList.contains('is-visible')) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
                 dismissTrustBanner();
+            } else if (event.key === 'Tab') {
+                event.preventDefault();
+                if (!trustBanner.inert) trustClose.focus({ preventScroll: true });
             }
         });
 
-        if (trustClose) {
-            trustClose.addEventListener('click', dismissTrustBanner);
-        }
-
+        trustBanner.addEventListener('click', dismissTrustBanner);
         trustBackdrop.addEventListener('click', dismissTrustBanner);
+    }
+
+    if ('IntersectionObserver' in window) {
+        var serviceImageObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('service-image-enabled');
+                observer.unobserve(entry.target);
+            });
+        }, { rootMargin: '1200px 0px' });
+        document.querySelectorAll('.service-group-grid .service-overview-card').forEach(function (card) {
+            serviceImageObserver.observe(card);
+        });
     }
 
     var protectButtons = Array.prototype.slice.call(document.querySelectorAll('.protect-option'));

@@ -9,47 +9,38 @@
             link.setAttribute('href', 'index.html');
         });
     }
-    // Send every technical-service menu item straight to its complete service page.
-    // Keeping this mapping here also updates older page headers without duplicating
-    // navigation edits across every static HTML file.
-    var serviceRoutes = {
-        'paza-umana.html#agenti-securitate': 'paza-umana.html',
-        'paza-umana.html#paza-obiective': 'paza-obiective.html',
-        'paza-umana.html#paza-evenimente': 'securitate-evenimente.html',
-        'paza-umana.html#consultanta': 'plan-securitate.html',
-        'paza-umana-en.html#agenti-securitate': 'paza-umana-en.html',
-        'paza-umana-en.html#paza-obiective': 'paza-obiective-en.html',
-        'paza-umana-en.html#paza-evenimente': 'securitate-evenimente-en.html',
-        'paza-umana-en.html#consultanta': 'plan-securitate-en.html'
-    };
-    document.querySelectorAll('a[href]').forEach(function (link) {
-        var href = link.getAttribute('href');
-        if (serviceRoutes[href]) link.setAttribute('href', serviceRoutes[href]);
-    });
-
     var actions = document.querySelector('.vs-actions');
-    if (actions) {
-        var currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        var currentDocument = window.location.pathname.slice(-1) === '/' ? './' : currentPage;
-        var romanianPage = currentPage === 'acasa-en.html'
-            ? romanianHome
-            : ((/-en\.html$/.test(currentPage))
-                ? currentPage.replace('-en.html', '.html')
-                : currentDocument);
-        var englishPage = currentPage === 'index.html'
-            ? 'acasa-en.html'
-            : (/-en\.html$/.test(currentPage) ? currentPage : currentPage.replace('.html', '-en.html'));
+    var romanianAlternate = document.querySelector('link[rel="alternate"][hreflang="ro"]');
+    var englishAlternate = document.querySelector('link[rel="alternate"][hreflang="en"]');
+    if (actions && romanianAlternate && englishAlternate) {
+        // Keep links relative to the current deployment, including GitHub Pages' project folder.
+        var romanianPage = new URL(romanianAlternate.href).pathname.split('/').pop() || romanianHome;
+        var englishPage = new URL(englishAlternate.href).pathname.split('/').pop();
         var language = document.createElement('div');
         language.className = 'vs-language';
-        language.innerHTML = '<button class="vs-language-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-label="' + (isEnglish ? 'Select language' : 'Selecteaz&#259; limba') + '"><img src="images/Flags/' + (isEnglish ? 'united-kingdom.svg' : 'romania.svg') + '" alt=""><span>' + (isEnglish ? 'EN' : 'RO') + '</span><i aria-hidden="true"></i></button><div class="vs-language-menu"><a href="' + romanianPage + '"><img src="images/Flags/romania.svg" alt="">Rom&#226;n&#259;</a><a href="' + englishPage + '"><img src="images/Flags/united-kingdom.svg" alt="">English</a></div>';
+        language.innerHTML = '<button class="vs-language-toggle" type="button" aria-expanded="false" aria-controls="vs-language-menu" aria-label="' + (isEnglish ? 'Select language' : 'Selectează limba') + '"><img src="images/Flags/' + (isEnglish ? 'united-kingdom.svg' : 'romania.svg') + '" alt="" width="22" height="15"><span>' + (isEnglish ? 'EN' : 'RO') + '</span><i aria-hidden="true"></i></button>'
+            + '<div class="vs-language-menu" id="vs-language-menu" inert><a href="' + romanianPage + '" lang="ro" hreflang="ro"><img src="images/Flags/romania.svg" alt="" width="22" height="15">Română</a><a href="' + englishPage + '" lang="en" hreflang="en"><img src="images/Flags/united-kingdom.svg" alt="" width="22" height="15">English</a></div>';
         actions.insertBefore(language, actions.firstChild);
         var languageToggle = language.querySelector('.vs-language-toggle');
-        languageToggle.addEventListener('click', function () {
-            var open = language.classList.toggle('open');
+        var languageMenu = language.querySelector('.vs-language-menu');
+        languageMenu.querySelector('[lang="' + document.documentElement.lang + '"]').setAttribute('aria-current', 'page');
+        function setLanguageOpen(open) {
+            language.classList.toggle('open', open);
+            languageMenu.inert = !open;
             languageToggle.setAttribute('aria-expanded', String(open));
+        }
+        languageToggle.addEventListener('click', function () {
+            setLanguageOpen(!language.classList.contains('open'));
+        });
+        language.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && language.classList.contains('open')) {
+                event.stopPropagation();
+                setLanguageOpen(false);
+                languageToggle.focus();
+            }
         });
         document.addEventListener('click', function (event) {
-            if (!language.contains(event.target)) { language.classList.remove('open'); languageToggle.setAttribute('aria-expanded', 'false'); }
+            if (!language.contains(event.target)) setLanguageOpen(false);
         });
     }
 
@@ -97,21 +88,21 @@
             var pageName = (window.location.pathname.split('/').pop() || '').replace('-en.html', '.html');
             var evidenceByPage = {
                 'monitorizare.html': [
-                    ['images/Vigilent/projects/cctv-installation-detail.jpg', 'Camer&#259; video instalat&#259; la obiectiv'],
-                    ['images/Vigilent/projects/cctv-night-capture.jpg', 'Exemplu de verificare video pe timp de noapte']
+                    ['images/Vigilent/projects/cctv-installation-detail.jpg', 1600, 1200, isEnglish ? 'Video camera installed at a monitored site' : 'Cameră video instalată la obiectiv'],
+                    ['images/Vigilent/projects/cctv-night-capture.jpg', 1600, 1600, isEnglish ? 'Example of night-time video verification' : 'Exemplu de verificare video pe timp de noapte']
                 ],
                 'sisteme-de-alarma.html': [
-                    ['images/Vigilent/projects/intervention-uniform.jpg', isEnglish ? 'Vigilent Security Tehnic intervention uniform' : 'Uniforma de interven&#539;ie Vigilent Security Tehnic'],
-                    ['images/Vigilent/projects/cctv-installation-wide.jpg', 'Echipamente instalate la obiectiv']
+                    ['images/Vigilent/projects/intervention-uniform.webp', 2000, 1331, isEnglish ? 'Vigilent Security Tehnic intervention uniform' : 'Uniforma de intervenție Vigilent Security Tehnic'],
+                    ['images/Vigilent/projects/cctv-installation-wide.jpg', 1600, 1200, isEnglish ? 'Surveillance cameras installed at a client site' : 'Camere de supraveghere instalate la obiectiv']
                 ],
                 'bariere.html': [
-                    ['images/Vigilent/projects/barrier-test-arrival.jpg', isEnglish ? 'Entering with the barrier raised.' : 'Intrare cu bariera ridicată.'],
-                    ['images/Vigilent/projects/barrier-test-closed.jpg', isEnglish ? 'The lowered barrier blocks the exit.' : 'Bariera coborâtă blochează ieșirea.'],
-                    ['images/Vigilent/projects/barrier-test-exit.jpg', isEnglish ? 'Leaving with the barrier raised.' : 'Ieșire cu bariera ridicată.']
+                    ['images/Vigilent/projects/barrier-test-arrival.webp', 1080, 1440, isEnglish ? 'Entering with the barrier raised.' : 'Intrare cu bariera ridicată.'],
+                    ['images/Vigilent/projects/barrier-test-closed.webp', 1080, 1440, isEnglish ? 'The lowered barrier blocks the exit.' : 'Bariera coborâtă blochează ieșirea.'],
+                    ['images/Vigilent/projects/barrier-test-exit.webp', 1080, 1440, isEnglish ? 'Leaving with the barrier raised.' : 'Ieșire cu bariera ridicată.']
                 ],
                 'grupuri-de-interventie.html': [
-                    ['images/Vigilent/projects/intervention-team.jpg', 'Echipa &#537;i flota de interven&#539;ie Vigilent'],
-                    ['images/Vigilent/projects/intervention-vehicles-road.jpg', 'Vehicule de interven&#539;ie &#238;n teren']
+                    ['images/Vigilent/projects/intervention-team.jpg', 1600, 1064, isEnglish ? 'Vigilent intervention team and fleet' : 'Echipa și flota de intervenție Vigilent'],
+                    ['images/Vigilent/projects/intervention-vehicles-road.jpg', 1600, 1064, isEnglish ? 'Intervention vehicles in the field' : 'Vehicule de intervenție în teren']
                 ]
             };
             if (evidenceByPage[pageName] && !document.querySelector('.work-evidence')) {
@@ -119,7 +110,7 @@
                 evidenceSection.className = 'work-evidence';
                 if (pageName === 'bariere.html') evidenceSection.classList.add('work-evidence--portrait');
                 evidenceSection.innerHTML = '<div class="work-evidence-head"><p class="section-label">' + (isEnglish ? 'Gallery' : 'Galerie') + '</p><h2>' + (isEnglish ? 'Vigilent in the field.' : 'Vigilent &#238;n teren.') + '</h2><p>' + (isEnglish ? 'A selection of images showing Vigilent Security teams at work.' : 'C&#226;teva imagini din activitatea echipelor Vigilent Security.') + '</p></div><div class="work-evidence-grid">' + evidenceByPage[pageName].map(function (photo) {
-                    return '<figure><img src="' + photo[0] + '" alt="' + photo[1] + '" loading="lazy"><figcaption>' + photo[1] + '</figcaption></figure>';
+                    return '<figure><img src="' + photo[0] + '" width="' + photo[1] + '" height="' + photo[2] + '" alt="' + photo[3] + '" loading="lazy"><figcaption>' + photo[3] + '</figcaption></figure>';
                 }).join('') + '</div>';
                 var equipmentSection = document.querySelector('.equipment');
                 if (equipmentSection) equipmentSection.insertAdjacentElement('afterend', evidenceSection);
@@ -152,7 +143,7 @@
         lightbox.setAttribute('aria-modal', 'true');
         lightbox.setAttribute('aria-label', isEnglish ? 'Image viewer' : 'Vizualizator imagini');
         lightbox.setAttribute('aria-hidden', 'true');
-        lightbox.innerHTML = '<button class="vs-lightbox-close" type="button" aria-label="' + (isEnglish ? 'Close image' : '&#206;nchide imaginea') + '">&times;</button><button class="vs-lightbox-arrow vs-lightbox-prev" type="button" aria-label="' + (isEnglish ? 'Previous image' : 'Imaginea precedent&#259;') + '">&#8249;</button><figure><img src="" alt=""><figcaption></figcaption></figure><button class="vs-lightbox-arrow vs-lightbox-next" type="button" aria-label="' + (isEnglish ? 'Next image' : 'Imaginea urm&#259;toare') + '">&#8250;</button>';
+        lightbox.innerHTML = '<button class="vs-lightbox-close" type="button" aria-label="' + (isEnglish ? 'Close image' : '&#206;nchide imaginea') + '">&times;</button><button class="vs-lightbox-arrow vs-lightbox-prev" type="button" aria-label="' + (isEnglish ? 'Previous image' : 'Imaginea precedent&#259;') + '">&#8249;</button><figure><img alt=""><figcaption></figcaption></figure><button class="vs-lightbox-arrow vs-lightbox-next" type="button" aria-label="' + (isEnglish ? 'Next image' : 'Imaginea urm&#259;toare') + '">&#8250;</button>';
         document.body.appendChild(lightbox);
         var enlargedImage = lightbox.querySelector('img');
         var enlargedCaption = lightbox.querySelector('figcaption');
@@ -162,7 +153,8 @@
         function showFieldImage(index) {
             activeImage = (index + viewerItems.length) % viewerItems.length;
             var item = viewerItems[activeImage];
-            enlargedImage.src = item.href || item.src;
+            var sourceLink = item.closest('a');
+            enlargedImage.src = sourceLink ? sourceLink.href : item.src;
             enlargedImage.alt = item.alt || item.textContent.trim();
             var card = item.closest('.certification-document');
             var cardTitle = card && card.querySelector('h3');
@@ -231,7 +223,7 @@
 
     var siteFooter = document.querySelector('.vs-footer');
     if (siteFooter) {
-        siteFooter.innerHTML = isEnglish ? '<div class="vs-footer-compact"><div class="vs-footer-identities"><a href="acasa-en.html" aria-label="Vigilent Technical Security services"><img src="images/Vigilent/vigilent-security-tehnic-logo.png" alt="Vigilent Security Tehnic"></a><span aria-hidden="true"></span><a href="acasa-en.html" aria-label="Vigilent guarding services"><img src="images/Vigilent/vigilent-security-logo.png" alt="Vigilent Security"></a></div><address class="vs-footer-contact-details"><strong>Two specialised companies. Integrated security.</strong><span>76 Adrian Street, Drobeta-Turnu Severin, 220126</span><span><a href="tel:+40252317317">0252 317 317</a><a href="mailto:vigilentsekurity@yahoo.com">vigilentsekurity@yahoo.com</a></span></address><nav class="vs-footer-essential" aria-label="Useful links"><a href="https://www.facebook.com/InterventieVigilent" target="_blank" rel="noopener">Facebook ↗</a><a href="contact-en.html">Contact</a><a href="#" class="vs-back-top">Back to top ↑</a></nav></div><div class="vs-footer-legal"><span>&copy; 2026 Vigilent Security. All rights reserved.</span><a href="despre-noi-en.html">About us</a><a href="#privacy" class="vs-privacy-open">Privacy</a></div>' : '<div class="vs-footer-compact"><div class="vs-footer-identities"><a href="' + romanianHome + '" aria-label="Servicii Vigilent Security Tehnic"><img src="images/Vigilent/vigilent-security-tehnic-logo.png" alt="Vigilent Security Tehnic"></a><span aria-hidden="true"></span><a href="' + romanianHome + '" aria-label="Servicii Vigilent Security Pază"><img src="images/Vigilent/vigilent-security-logo.png" alt="Vigilent Security Pază"></a></div><address class="vs-footer-contact-details"><strong>Două companii specializate. Securitate integrată.</strong><span>Strada Adrian 76, Drobeta-Turnu Severin, 220126</span><span><a href="tel:+40252317317">0252 317 317</a><a href="mailto:vigilentsekurity@yahoo.com">vigilentsekurity@yahoo.com</a></span></address><nav class="vs-footer-essential" aria-label="Linkuri utile"><a href="https://www.facebook.com/InterventieVigilent" target="_blank" rel="noopener">Facebook ↗</a><a href="contact.html">Contact</a><a href="#" class="vs-back-top">Înapoi sus ↑</a></nav></div><div class="vs-footer-legal"><span>&copy; 2026 Vigilent Security. Toate drepturile rezervate.</span><a href="despre-noi.html">Despre noi</a><a href="#privacy" class="vs-privacy-open">Confiden&#539;ialitate</a></div>';
+        siteFooter.innerHTML = isEnglish ? '<div class="vs-footer-compact"><div class="vs-footer-identities"><a href="acasa-en.html" aria-label="Vigilent Technical Security services"><img src="images/Vigilent/vigilent-security-tehnic-logo.png" alt="Vigilent Security Tehnic" width="150" height="179" loading="lazy"></a><span aria-hidden="true"></span><a href="acasa-en.html" aria-label="Vigilent guarding services"><img src="images/Vigilent/vigilent-security-logo.png" alt="Vigilent Security" width="109" height="141" loading="lazy"></a></div><address class="vs-footer-contact-details"><strong>Two specialised companies. Integrated security.</strong><span>76 Adrian Street, Drobeta-Turnu Severin, 220126</span><span><a href="tel:+40252317317">0252 317 317</a><a href="mailto:vigilentsekurity@yahoo.com">vigilentsekurity@yahoo.com</a></span></address><nav class="vs-footer-essential" aria-label="Useful links"><a href="https://www.facebook.com/InterventieVigilent" target="_blank" rel="noopener">Facebook ↗</a><a href="contact-en.html">Contact</a><a href="#" class="vs-back-top">Back to top ↑</a></nav></div><div class="vs-footer-legal"><span>&copy; 2026 Vigilent Security. All rights reserved.</span><a href="despre-noi-en.html">About us</a><a href="#privacy" class="vs-privacy-open">Privacy</a></div>' : '<div class="vs-footer-compact"><div class="vs-footer-identities"><a href="' + romanianHome + '" aria-label="Servicii Vigilent Security Tehnic"><img src="images/Vigilent/vigilent-security-tehnic-logo.png" alt="Vigilent Security Tehnic" width="150" height="179" loading="lazy"></a><span aria-hidden="true"></span><a href="' + romanianHome + '" aria-label="Servicii Vigilent Security Pază"><img src="images/Vigilent/vigilent-security-logo.png" alt="Vigilent Security Pază" width="109" height="141" loading="lazy"></a></div><address class="vs-footer-contact-details"><strong>Două companii specializate. Securitate integrată.</strong><span>Strada Adrian 76, Drobeta-Turnu Severin, 220126</span><span><a href="tel:+40252317317">0252 317 317</a><a href="mailto:vigilentsekurity@yahoo.com">vigilentsekurity@yahoo.com</a></span></address><nav class="vs-footer-essential" aria-label="Linkuri utile"><a href="https://www.facebook.com/InterventieVigilent" target="_blank" rel="noopener">Facebook ↗</a><a href="contact.html">Contact</a><a href="#" class="vs-back-top">Înapoi sus ↑</a></nav></div><div class="vs-footer-legal"><span>&copy; 2026 Vigilent Security. Toate drepturile rezervate.</span><a href="despre-noi.html">Despre noi</a><a href="#privacy" class="vs-privacy-open">Confiden&#539;ialitate</a></div>';
         var backTop = siteFooter.querySelector('.vs-back-top');
         backTop.addEventListener('click', function (event) {
             event.preventDefault();
@@ -288,6 +280,9 @@
     var menu = document.querySelector('.vs-links');
     var dropdowns = document.querySelectorAll('.vs-dropdown');
     if (!toggle || !menu) return;
+    var navigation = toggle.closest('nav');
+    var mobileNavigation = window.matchMedia('(max-width: 1100px)');
+    var inertPageContent = [];
 
     // On mobile the action row belongs inside the scrollable menu. Keeping it
     // in normal flow prevents Contact and the language selector from covering
@@ -295,42 +290,82 @@
     if (actions) {
         var actionsHome = document.createComment('navigation actions');
         actions.parentNode.insertBefore(actionsHome, actions);
-        var mobileNavigation = window.matchMedia('(max-width: 1100px)');
-        function placeNavigationActions() {
-            if (mobileNavigation.matches) {
-                if (actions.parentNode !== menu) menu.insertBefore(actions, menu.firstChild);
-            } else if (actions.parentNode === menu && actionsHome.parentNode) {
-                actionsHome.parentNode.insertBefore(actions, actionsHome.nextSibling);
-            }
-        }
-        placeNavigationActions();
-        if (mobileNavigation.addEventListener) mobileNavigation.addEventListener('change', placeNavigationActions);
-        else mobileNavigation.addListener(placeNavigationActions);
     }
 
-    toggle.addEventListener('click', function () {
-        var isOpen = menu.classList.toggle('open');
+    function syncNavigationLayout() {
+        if (!mobileNavigation.matches) setMenuOpen(false);
+        if (!actions) return;
+        if (mobileNavigation.matches) {
+            if (actions.parentNode !== menu) menu.insertBefore(actions, menu.firstChild);
+        } else if (actions.parentNode === menu && actionsHome.parentNode) {
+            actionsHome.parentNode.insertBefore(actions, actionsHome.nextSibling);
+        }
+    }
+
+    function setMenuOpen(isOpen) {
+        if (menu.classList.contains('open') === isOpen) return;
+        var focusWasInMenu = menu.contains(document.activeElement);
+        menu.classList.toggle('open', isOpen);
         toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.querySelector('.sr-only').textContent = isEnglish
+            ? (isOpen ? 'Close menu' : 'Open menu')
+            : (isOpen ? 'Închide meniul' : 'Deschide meniul');
         document.body.classList.toggle('vs-menu-open', isOpen);
-        if (!isOpen) {
-            var openLanguage = menu.querySelector('.vs-language.open');
-            if (openLanguage) {
-                openLanguage.classList.remove('open');
-                openLanguage.querySelector('.vs-language-toggle').setAttribute('aria-expanded', 'false');
+        if (isOpen) {
+            inertPageContent = Array.from(document.querySelectorAll('body > main, body > footer')).filter(function (element) {
+                return !element.inert;
+            });
+            inertPageContent.forEach(function (element) { element.inert = true; });
+            toggle.focus({ preventScroll: true });
+        } else {
+            inertPageContent.forEach(function (element) { element.inert = false; });
+            inertPageContent = [];
+            if (menu.querySelector('.vs-language.open')) setLanguageOpen(false);
+            if (focusWasInMenu) {
+                var returnTarget = mobileNavigation.matches ? toggle : navigation.querySelector('.vs-brand');
+                returnTarget.focus({ preventScroll: true });
             }
         }
+    }
+
+    syncNavigationLayout();
+    if (mobileNavigation.addEventListener) mobileNavigation.addEventListener('change', syncNavigationLayout);
+    else mobileNavigation.addListener(syncNavigationLayout);
+
+    toggle.addEventListener('click', function () {
+        if (mobileNavigation.matches) setMenuOpen(!menu.classList.contains('open'));
     });
 
-    menu.addEventListener('click', function (event) {
-        if (event.target.closest('a')) {
-            menu.classList.remove('open');
-            toggle.setAttribute('aria-expanded', 'false');
-            document.body.classList.remove('vs-menu-open');
+    navigation.addEventListener('click', function (event) {
+        if (event.target.closest('a') && menu.classList.contains('open')) setMenuOpen(false);
+    });
+
+    navigation.addEventListener('keydown', function (event) {
+        if (!menu.classList.contains('open')) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            setMenuOpen(false);
+            toggle.focus({ preventScroll: true });
+        } else if (event.key === 'Tab') {
+            var focusable = Array.from(navigation.querySelectorAll('a[href], button:not([disabled])')).filter(function (control) {
+                return !control.closest('[inert]') && control.getClientRects().length;
+            });
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         }
     });
 
     dropdowns.forEach(function (dropdown) {
         var dropdownToggle = dropdown.querySelector('.vs-dropdown-toggle');
+        var panel = dropdown.querySelector('.vs-panel');
+        panel.inert = true;
         function setDropdown(open) {
             // Close sibling menus only when this dropdown is being opened.
             // Every dropdown owns an outside-click listener; closing an already
@@ -340,11 +375,13 @@
                     if (item !== dropdown) {
                         item.classList.remove('open');
                         item.querySelector('.vs-dropdown-toggle').setAttribute('aria-expanded', 'false');
+                        item.querySelector('.vs-panel').inert = true;
                     }
                 });
             }
             dropdown.classList.toggle('open', open);
             dropdownToggle.setAttribute('aria-expanded', String(open));
+            panel.inert = !open;
         }
 
         dropdownToggle.addEventListener('click', function () {
@@ -364,7 +401,8 @@
         });
 
         dropdown.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') {
+            if (event.key === 'Escape' && dropdown.classList.contains('open')) {
+                event.stopPropagation();
                 setDropdown(false);
                 dropdownToggle.focus();
             }

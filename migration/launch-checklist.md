@@ -3,8 +3,10 @@
 ## Before DNS cutover
 
 - Upload the new site to the `vigilent-security.ro` hosting account with `.htaccess` enabled.
-- Verify that `/` returns `200`, while `/acasa.html` returns a single `301` to `/`.
-- Verify every URL in `sitemap.xml` returns `200` and has a self-referencing canonical.
+- Verify that `/` returns `200` and that each of `/acasa.html` and `/index.html` redirects once to `/`.
+- Verify that `/robots.txt` allows crawling and advertises the production sitemap. Check all 30 sitemap URLs for `200` responses, self-referencing canonicals, reciprocal language alternates and any hosting-level indexing directives.
+- Verify that `https://vigilent-security.ro/images/Vigilent/vigilent-social-share-v3.png` returns `200` as a 1200 × 630 PNG. Then point the production HTML tags `og:image`, `og:image:secure_url` and `twitter:image` to that URL on all 30 pages. The GitHub Pages preview currently uses its own working image URL.
+- On the final HTTPS host, test both languages' quote forms with an agreed test submission. Verify inbox delivery and that the selected services and property type appear in the received request.
 - Install `legacy-vigilentsecuritytehnic.htaccess` on the old domain's hosting account.
 - Keep valid TLS certificates for both `www` and non-`www` versions of both domains.
 

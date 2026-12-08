@@ -6,8 +6,8 @@ RewriteRule ^ - [G,L]
 RewriteRule ^[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+\.ever$ - [G,L,NC]
 
 # The Romanian homepage is canonical at the domain root.
-RewriteCond %{THE_REQUEST} \s/+acasa\.html(?:[?\s]) [NC]
-RewriteRule ^acasa\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(?:acasa|index)\.html(?:[?\s]) [NC]
+RewriteRule ^(?:acasa|index)\.html$ / [R=301,L,NC]
 
 # Genuine legacy company pages with a clear modern equivalent.
 RewriteRule ^(?:despre-noi|identitate|misiune-viziune-scop-valoare|codul-deontologic)/?$ /despre-noi.html [R=301,L,NC]
