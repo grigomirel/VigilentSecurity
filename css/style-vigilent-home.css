@@ -101,10 +101,7 @@ h1,h2,h3 { margin:0; letter-spacing:-.055em; }h1 { max-width:800px; font-size:cl
 .service-group-grid .service-overview-card p { margin:12px 0 22px; font-size:14px; line-height:1.55; }
 .service-group-grid .service-overview-card a { padding:10px 12px; font-size:11px; }
 .service-group-grid .service-overview-card::before,.service-group-grid .service-overview-card::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; }
-.service-group-grid .service-overview-card::after { z-index:0; background-position:center; background-size:cover; background-repeat:no-repeat; transform:scale(1.09); transition:opacity .35s ease,transform .55s ease; }
-.service-group-grid .service-overview-card.service-image-enabled::after,
-.service-group-grid .service-overview-card:hover::after,
-.service-group-grid .service-overview-card:focus-within::after { background-image:var(--service-image); }
+.service-group-grid .service-overview-card::after { z-index:0; background-image:var(--service-image); background-position:center; background-size:cover; background-repeat:no-repeat; transform:scale(1.09); transition:opacity .35s ease,transform .55s ease; }
 .service-group-grid .service-overview-card::before { z-index:1; background:linear-gradient(180deg,rgba(4,12,20,.12),rgba(4,12,20,.58) 45%,rgba(4,12,20,.96) 100%); transition:opacity .3s ease; }
 .service-group-grid .service-overview-card>*:not(.service-index) { position:relative; z-index:2; }
 .service-group-grid .service-overview-card:hover::after,.service-group-grid .service-overview-card:focus-within::after { opacity:.76; transform:scale(1); }

@@ -33,3 +33,15 @@ body { margin:0; color:var(--contact-text); background:var(--contact-bg); font-f
 .privacy-document p { margin:0 0 18px; color:#b9c4d2; line-height:1.75; }
 .privacy-document a { color:var(--contact-cyan); }
 @media(max-width:600px){.privacy-main{padding:105px 18px 70px}.privacy-document{padding:28px 20px}}
+
+.vs-legal-notice {
+    grid-column: 1 / -1;
+    padding-top: 32px;
+    border-top: 1px solid var(--contact-line);
+    scroll-margin-top: 112px;
+}
+.vs-legal-notice h2 {
+    margin: 0 0 24px;
+    font-size: clamp(24px, 3vw, 36px);
+}
+.vs-legal-notice a { color: var(--contact-cyan); }

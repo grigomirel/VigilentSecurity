@@ -125,19 +125,6 @@
         trustBackdrop.addEventListener('click', dismissTrustBanner);
     }
 
-    if ('IntersectionObserver' in window) {
-        var serviceImageObserver = new IntersectionObserver(function (entries, observer) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('service-image-enabled');
-                observer.unobserve(entry.target);
-            });
-        }, { rootMargin: '1200px 0px' });
-        document.querySelectorAll('.service-group-grid .service-overview-card').forEach(function (card) {
-            serviceImageObserver.observe(card);
-        });
-    }
-
     var protectButtons = Array.prototype.slice.call(document.querySelectorAll('.protect-option'));
     var serviceButtons = Array.prototype.slice.call(document.querySelectorAll('.solution-service'));
     var submit = document.getElementById('solution-submit');
