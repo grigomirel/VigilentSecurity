@@ -5,7 +5,7 @@
  */
 window.VIGILENT_EMAILJS = {
     enabled: true,
-    publicKey: 'JwT9H_YHIwVHXLYNk',
-    serviceId: 'service_8fs7wjm',
-    templateId: 'template_p1c5kz8'
+    publicKey: 'LeOlaqM6dQPeXwbKJ',
+    serviceId: 'service_z5z6wok',
+    templateId: 'template_ecescfe'
 };
