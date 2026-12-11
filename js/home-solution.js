@@ -45,13 +45,19 @@
         inertBackground.forEach(function (element) { element.inert = false; });
         inertBackground = [];
 
-        var brand = document.querySelector('.vs-brand');
-        var returnTarget = previousFocus && previousFocus !== document.body && previousFocus.isConnected ? previousFocus : brand;
+        // Restore an existing focus target without selecting the logo on first load.
+        var returnTarget = previousFocus && previousFocus !== document.body && previousFocus.isConnected ? previousFocus : null;
         previousFocus = null;
+        trustClose.blur();
         if (returnTarget) {
-            trustClose.blur();
             returnTarget.focus({ preventScroll: true });
-            if (document.activeElement !== returnTarget && brand) brand.focus({ preventScroll: true });
+        } else {
+            // Return to the page so the next Tab starts at the navigation.
+            var bodyTabIndex = document.body.getAttribute('tabindex');
+            document.body.setAttribute('tabindex', '-1');
+            document.body.focus({ preventScroll: true });
+            if (bodyTabIndex === null) document.body.removeAttribute('tabindex');
+            else document.body.setAttribute('tabindex', bodyTabIndex);
         }
         setSessionDismissed();
     }
