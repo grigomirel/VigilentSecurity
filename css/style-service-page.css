@@ -60,6 +60,8 @@ a { color:inherit; }
 .certification-document span { color:var(--vs-yellow); font-size:10px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
 .certification-document h3 { margin:15px 0 10px; font-size:20px; line-height:1.2; }
 .certification-document p { margin:0; color:#aebdc8; font-size:12px; line-height:1.55; }
+.certification-note { max-width:880px; margin:24px 0 0; padding-inline-start:16px; border-inline-start:3px solid var(--vs-yellow); color:#b8c5cf; line-height:1.65; }
+.certification-note strong { display:block; color:#fff; }
 @media(max-width:900px){.service-hero-inner{grid-template-columns:1fr}.hero-facts{display:none}.service-intro{grid-template-columns:1fr;gap:35px}.equipment-grid{grid-template-columns:1fr 1fr}.project-grid{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr;gap:40px 20px}.about-stats,.certification-grid{grid-template-columns:1fr}.service-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:1050px){.certification-documents{grid-template-columns:1fr}}
 @media(max-width:600px){.service-hero{min-height:670px}.service-hero-inner{width:calc(100% - 40px);margin-bottom:58px}.service-hero h1{font-size:clamp(48px,16vw,72px)}.service-lead{font-size:15px}.service-intro,.equipment,.project-showcase,.process{padding:78px 20px}.benefit-list,.equipment-grid,.project-grid,.process-grid{grid-template-columns:1fr}.process-grid{gap:38px}.service-cta{padding:70px 20px}.service-footer{align-items:flex-start;flex-direction:column;gap:12px}}

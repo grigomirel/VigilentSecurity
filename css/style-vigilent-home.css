@@ -246,15 +246,8 @@ h1,h2,h3 { margin:0; letter-spacing:-.055em; }h1 { max-width:800px; font-size:cl
 .sector-heading {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 8px;
-}
-.sector-heading h2 {
-    display: flex;
-    align-items: center;
     gap: 10px;
-    margin: 0;
+    margin: 0 0 8px;
     color: #b7c2ce;
     font-size: 10px;
     font-weight: 800;
@@ -262,50 +255,15 @@ h1,h2,h3 { margin:0; letter-spacing:-.055em; }h1 { max-width:800px; font-size:cl
     letter-spacing: .16em;
     text-transform: uppercase;
 }
-.sector-heading h2::before {
+.sector-heading::before {
     content: "";
     flex: 0 0 28px;
     height: 2px;
     background: var(--violet-light);
 }
-.sector-motion {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 30px;
-    padding: 0;
-    color: #c6d0dc;
-    background: rgba(15, 29, 46, .7);
-    border: 1px solid rgba(143, 146, 238, .28);
-    cursor: pointer;
-}
-.sector-motion[hidden] { display: none; }
-.sector-motion::before {
-    content: "";
-    box-sizing: border-box;
-    width: 10px;
-    height: 12px;
-    border-inline: 3px solid currentColor;
-}
-.sector-motion.is-paused::before {
-    border: 0;
-    background: currentColor;
-    clip-path: polygon(10% 0, 100% 50%, 10% 100%);
-}
-.sector-motion:hover { color: #fff; border-color: var(--violet-light); }
-.sector-motion:focus-visible, .sector-viewport:focus-visible {
-    outline: 2px solid var(--violet-light);
-    outline-offset: 3px;
-}
 .sector-viewport {
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    scrollbar-color: #46556c transparent;
-}
-.sector-viewport.is-running {
-    scrollbar-color: transparent transparent;
+    overflow: hidden;
+    overflow: clip;
     mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 18px), transparent);
 }
 .sector-track { display: flex; width: max-content; }
@@ -340,6 +298,13 @@ h1,h2,h3 { margin:0; letter-spacing:-.055em; }h1 { max-width:800px; font-size:cl
     object-position: center bottom;
 }
 .sector-name { font-size: 14px; font-weight: 600; line-height: 1.18; letter-spacing: 0; }
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+    .sector-viewport { mask-image: none; }
+    .sector-track { display: block; width: auto; }
+    .sector-list { flex-wrap: wrap; padding: 0; }
+}
+
 .trust-hero .hero-status { top:124px; bottom:auto; }
 
 @media(max-width:1000px){
