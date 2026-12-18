@@ -2,7 +2,7 @@
     'use strict';
     if (document.documentElement.lang !== 'en') return;
 
-    var page = (location.pathname.split('/').pop() || 'acasa-en.html').replace('-en.html', '');
+    var page = (location.pathname.split('/').pop() || 'acasa-en').replace(/\.html$/, '').replace(/-en$/, '');
     // Every English page now carries its final copy in HTML. Keep the legacy
     // mapper as a fallback for any future unmarked page, but never let it
     // replace the page-specific metadata or content of a native page.

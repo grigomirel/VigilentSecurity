@@ -1,183 +1,183 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://vigilent-security.ro/</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/acasa-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/" />
+    <loc>https://vigilentsecurity.ro/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/acasa-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/acasa-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/acasa-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/" />
+    <loc>https://vigilentsecurity.ro/acasa-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/acasa-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/bariere.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/bariere.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/bariere-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/bariere.html" />
+    <loc>https://vigilentsecurity.ro/bariere</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/bariere" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/bariere-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/bariere" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/bariere-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/bariere.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/bariere-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/bariere.html" />
+    <loc>https://vigilentsecurity.ro/bariere-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/bariere" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/bariere-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/bariere" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/contact.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/contact.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/contact-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/contact.html" />
+    <loc>https://vigilentsecurity.ro/contact</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/contact-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/contact" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/contact-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/contact.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/contact-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/contact.html" />
+    <loc>https://vigilentsecurity.ro/contact-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/contact-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/contact" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/control-acces.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/control-acces.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/control-acces-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/control-acces.html" />
+    <loc>https://vigilentsecurity.ro/control-acces</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/control-acces" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/control-acces-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/control-acces" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/control-acces-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/control-acces.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/control-acces-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/control-acces.html" />
+    <loc>https://vigilentsecurity.ro/control-acces-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/control-acces" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/control-acces-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/control-acces" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/despre-noi.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/despre-noi.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/despre-noi-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/despre-noi.html" />
+    <loc>https://vigilentsecurity.ro/despre-noi</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/despre-noi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/despre-noi-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/despre-noi" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/despre-noi-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/despre-noi.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/despre-noi-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/despre-noi.html" />
+    <loc>https://vigilentsecurity.ro/despre-noi-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/despre-noi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/despre-noi-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/despre-noi" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/grupuri-de-interventie.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/grupuri-de-interventie.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/grupuri-de-interventie-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/grupuri-de-interventie.html" />
+    <loc>https://vigilentsecurity.ro/grupuri-de-interventie</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/grupuri-de-interventie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/grupuri-de-interventie-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/grupuri-de-interventie" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/grupuri-de-interventie-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/grupuri-de-interventie.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/grupuri-de-interventie-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/grupuri-de-interventie.html" />
+    <loc>https://vigilentsecurity.ro/grupuri-de-interventie-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/grupuri-de-interventie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/grupuri-de-interventie-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/grupuri-de-interventie" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/monitorizare.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/monitorizare.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/monitorizare-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/monitorizare.html" />
+    <loc>https://vigilentsecurity.ro/monitorizare</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/monitorizare" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/monitorizare-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/monitorizare" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/monitorizare-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/monitorizare.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/monitorizare-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/monitorizare.html" />
+    <loc>https://vigilentsecurity.ro/monitorizare-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/monitorizare" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/monitorizare-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/monitorizare" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/paza-obiective.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/paza-obiective.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/paza-obiective-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/paza-obiective.html" />
+    <loc>https://vigilentsecurity.ro/paza-obiective</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/paza-obiective" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/paza-obiective-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/paza-obiective" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/paza-obiective-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/paza-obiective.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/paza-obiective-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/paza-obiective.html" />
+    <loc>https://vigilentsecurity.ro/paza-obiective-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/paza-obiective" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/paza-obiective-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/paza-obiective" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/paza-umana.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/paza-umana.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/paza-umana-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/paza-umana.html" />
+    <loc>https://vigilentsecurity.ro/paza-umana</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/paza-umana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/paza-umana-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/paza-umana" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/paza-umana-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/paza-umana.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/paza-umana-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/paza-umana.html" />
+    <loc>https://vigilentsecurity.ro/paza-umana-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/paza-umana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/paza-umana-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/paza-umana" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/plan-securitate.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/plan-securitate.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/plan-securitate-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/plan-securitate.html" />
+    <loc>https://vigilentsecurity.ro/plan-securitate</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/plan-securitate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/plan-securitate-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/plan-securitate" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/plan-securitate-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/plan-securitate.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/plan-securitate-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/plan-securitate.html" />
+    <loc>https://vigilentsecurity.ro/plan-securitate-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/plan-securitate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/plan-securitate-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/plan-securitate" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/securitate-evenimente.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/securitate-evenimente.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/securitate-evenimente-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/securitate-evenimente.html" />
+    <loc>https://vigilentsecurity.ro/securitate-evenimente</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/securitate-evenimente" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/securitate-evenimente-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/securitate-evenimente" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/securitate-evenimente-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/securitate-evenimente.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/securitate-evenimente-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/securitate-evenimente.html" />
+    <loc>https://vigilentsecurity.ro/securitate-evenimente-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/securitate-evenimente" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/securitate-evenimente-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/securitate-evenimente" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/sisteme-alerta-incendiu.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/sisteme-alerta-incendiu.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/sisteme-alerta-incendiu-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/sisteme-alerta-incendiu.html" />
+    <loc>https://vigilentsecurity.ro/sisteme-alerta-incendiu</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/sisteme-alerta-incendiu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/sisteme-alerta-incendiu-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/sisteme-alerta-incendiu" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/sisteme-alerta-incendiu-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/sisteme-alerta-incendiu.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/sisteme-alerta-incendiu-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/sisteme-alerta-incendiu.html" />
+    <loc>https://vigilentsecurity.ro/sisteme-alerta-incendiu-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/sisteme-alerta-incendiu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/sisteme-alerta-incendiu-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/sisteme-alerta-incendiu" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/sisteme-de-alarma.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/sisteme-de-alarma.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/sisteme-de-alarma-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/sisteme-de-alarma.html" />
+    <loc>https://vigilentsecurity.ro/sisteme-de-alarma</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/sisteme-de-alarma" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/sisteme-de-alarma-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/sisteme-de-alarma" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/sisteme-de-alarma-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/sisteme-de-alarma.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/sisteme-de-alarma-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/sisteme-de-alarma.html" />
+    <loc>https://vigilentsecurity.ro/sisteme-de-alarma-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/sisteme-de-alarma" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/sisteme-de-alarma-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/sisteme-de-alarma" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/transport-valori.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/transport-valori.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/transport-valori-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/transport-valori.html" />
+    <loc>https://vigilentsecurity.ro/transport-valori</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/transport-valori" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/transport-valori-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/transport-valori" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/transport-valori-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/transport-valori.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/transport-valori-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/transport-valori.html" />
+    <loc>https://vigilentsecurity.ro/transport-valori-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/transport-valori" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/transport-valori-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/transport-valori" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/bodyguard.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/bodyguard.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/bodyguard-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/bodyguard.html" />
+    <loc>https://vigilentsecurity.ro/bodyguard</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/bodyguard" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/bodyguard-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/bodyguard" />
   </url>
   <url>
-    <loc>https://vigilent-security.ro/bodyguard-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilent-security.ro/bodyguard.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://vigilent-security.ro/bodyguard-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilent-security.ro/bodyguard.html" />
+    <loc>https://vigilentsecurity.ro/bodyguard-en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://vigilentsecurity.ro/bodyguard" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vigilentsecurity.ro/bodyguard-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vigilentsecurity.ro/bodyguard" />
   </url>
 </urlset>

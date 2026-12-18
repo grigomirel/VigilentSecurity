@@ -143,6 +143,8 @@
 
     if (!submit || !serviceButtons.length) return;
 
+    var contactPage = (isEnglish ? 'contact-en' : 'contact') + (window.location.protocol === 'file:' ? '.html' : '');
+
     function selectedServices() {
         return serviceButtons.filter(function (button) {
             return button.classList.contains('is-selected');
@@ -159,7 +161,6 @@
         submit.classList.toggle('is-disabled', !canContinue);
         submit.setAttribute('aria-disabled', String(!canContinue));
         submit.tabIndex = canContinue ? 0 : -1;
-        var contactPage = isEnglish ? 'contact-en.html' : 'contact.html';
         submit.href = canContinue ? contactPage + '?protect=' + encodeURIComponent(protectedType || (isEnglish ? 'Not specified' : 'Nespecificat')) + '&services=' + encodeURIComponent(services.join('|') || recommendationValue) + '#solicitare' : contactPage + '#solicitare';
     }
 

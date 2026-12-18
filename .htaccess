@@ -1,26 +1,31 @@
 RewriteEngine On
 
-# Retire URL spam exposed by the compromised legacy sitemaps.
-RewriteCond %{QUERY_STRING} ^p=\d+$ [NC]
-RewriteRule ^ - [G,L]
-RewriteRule ^[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+\.ever$ - [G,L,NC]
+# Set the redirect origin only for the two production hostnames.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?vigilentsecurity\.ro(?::[0-9]+)?$ [NC]
+RewriteRule ^ - [E=VIGILENT_CANONICAL_ORIGIN:https://vigilentsecurity.ro]
 
-# The Romanian homepage is canonical at the domain root.
-RewriteCond %{THE_REQUEST} \s/+(?:acasa|index)\.html(?:[?\s]) [NC]
-RewriteRule ^(?:acasa|index)\.html$ / [R=301,L,NC]
+# Redirect explicit homepage aliases without redirecting the directory index.
+RewriteCond %{THE_REQUEST} \s/+(?:acasa|index)(?:\.html)?/?(?:[?\s]) [NC]
+RewriteRule ^(?:acasa|index)(?:\.html)?/?$ %{ENV:VIGILENT_CANONICAL_ORIGIN}/ [R=301,L,NC]
 
-# Genuine legacy company pages with a clear modern equivalent.
-RewriteRule ^(?:despre-noi|identitate|misiune-viziune-scop-valoare|codul-deontologic)/?$ /despre-noi.html [R=301,L,NC]
-RewriteRule ^(?:licente-si-autorizatii|licente-de-functionare|certificari-de-calitate|reglementari-licente)/?$ /despre-noi.html#certificari [R=301,NE,L,NC]
-RewriteRule ^comercializare-si-instalare-sisteme-de-alarma/?$ /sisteme-de-alarma.html [R=301,L,NC]
-RewriteRule ^serviciul-de-monitorizare-si-interventie-rapida/?$ /monitorizare.html [R=301,L,NC]
-RewriteRule ^serviciul-de-paza-umana/?$ /paza-umana.html [R=301,L,NC]
-RewriteRule ^serviciul-de-securizare-evenimente/?$ /securitate-evenimente.html [R=301,L,NC]
-RewriteRule ^serviciul-de-consultanta-de-securitate/?$ /plan-securitate.html [R=301,L,NC]
-RewriteRule ^parcul-auto-moto/?$ /grupuri-de-interventie.html [R=301,L,NC]
-RewriteRule ^portofoliu-2/?$ /despre-noi.html [R=301,L,NC]
-RewriteRule ^serviciul-de-paza-a-transporturilor-de-bunuri-si-valori/?$ /transport-valori.html [R=301,L,NC]
-RewriteRule ^serviciul-de-garda-de-corp/?$ /bodyguard.html [R=301,L,NC]
+# Redirect requests for existing pages with .html or a trailing slash.
+RewriteCond %{THE_REQUEST} \s/+[a-z0-9-]+(?:\.html/?|/)(?:[?\s])
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)(?:\.html/?|/)$ %{ENV:VIGILENT_CANONICAL_ORIGIN}/$1 [R=301,L]
+
+# Upgrade HTTP and consolidate www. Use the raw path to preserve URL encoding.
+RewriteCond %{ENV:VIGILENT_CANONICAL_ORIGIN} !^$
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.vigilentsecurity\.ro(?::[0-9]+)?$ [NC]
+RewriteCond %{THE_REQUEST} \s+(/[^?\s]*)(?:[?\s])
+RewriteRule ^ %{ENV:VIGILENT_CANONICAL_ORIGIN}%1 [R=301,L,NE]
+
+# Serve the HTML file internally at the extensionless URL.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)$ $1.html [L]
 
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"
