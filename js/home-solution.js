@@ -29,7 +29,8 @@
         }
     }
 
-    function heroIsVisible() {
+    function canShowTrustBanner() {
+        if (window.scrollY >= 16) return false;
         var rect = trustHero.getBoundingClientRect();
         return rect.top < window.innerHeight && rect.bottom > 0;
     }
@@ -64,7 +65,7 @@
 
     function revealTrustBanner() {
         revealTimer = null;
-        if (!heroIsVisible()) {
+        if (!canShowTrustBanner()) {
             dismissTrustBanner();
             return;
         }
@@ -75,7 +76,7 @@
 
     function showTrustBanner() {
         startupTimer = null;
-        if (!heroIsVisible()) return;
+        if (!canShowTrustBanner()) return;
         if (document.querySelector('.vs-links.open, .vs-dropdown.open, .vs-language.open, .vs-lightbox.open, .vs-privacy-dialog.open')) {
             startupTimer = setTimeout(showTrustBanner, 1000);
             return;
@@ -106,7 +107,7 @@
         }
 
         window.addEventListener('scroll', function () {
-            if (heroIsVisible()) return;
+            if (canShowTrustBanner()) return;
             if (trustBackdrop.classList.contains('is-visible')) {
                 dismissTrustBanner();
             } else if (startupTimer !== null) {

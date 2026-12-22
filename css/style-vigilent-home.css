@@ -671,7 +671,7 @@ h1,h2,h3 { margin:0; letter-spacing:-.055em; }h1 { max-width:800px; font-size:cl
     }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
     .trusted-backdrop,
     .trusted-environments {
         inset: 0;
@@ -680,14 +680,24 @@ h1,h2,h3 { margin:0; letter-spacing:-.055em; }h1 { max-width:800px; font-size:cl
         height: 100dvh;
     }
 
+    .trusted-environments {
+        display: flex;
+        flex-direction: column;
+        padding: 104px 20px max(16px, env(safe-area-inset-bottom));
+        overflow-y: auto;
+    }
+
     .trusted-environments-inner {
-        left: 20px;
-        bottom: max(42px, calc(env(safe-area-inset-bottom) + 24px));
-        width: calc(100% - 40px);
+        position: relative;
+        inset: auto;
+        width: 100%;
+        margin: auto 0;
+        padding-top: 20px;
+        transform: none;
     }
 
     .trusted-environments-inner::before {
-        top: -18px;
+        top: 0;
         height: 3px;
     }
 
@@ -695,15 +705,18 @@ h1,h2,h3 { margin:0; letter-spacing:-.055em; }h1 { max-width:800px; font-size:cl
         max-width: 100%;
         text-align: left;
         font-size: clamp(30px, 8.5vw, 44px);
+        font-size: min(clamp(30px, 8.5vw, 44px), 8dvh);
         line-height: 1.05;
         letter-spacing: -0.045em;
     }
 
     .trusted-close {
-        top: 104px;
-        right: 20px;
+        position: static;
+        align-self: flex-end;
+        flex: none;
         width: 40px;
         height: 40px;
+        margin-bottom: 12px;
     }
 }
 
